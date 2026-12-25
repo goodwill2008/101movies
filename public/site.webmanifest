@@ -1,7 +1,7 @@
 {
-  "name": "101Movies",
-  "short_name": "101Movies",
-  "description": "A minimalist dark-mode movie web app and media player interface built for desktop, mobile, and Smart TV browsers.",
+  "name": "阿松影视",
+  "short_name": "阿松影视",
+  "description": "阿松影视是一个极简暗色模式的影视网站与播放器，支持桌面、手机和智能电视浏览器。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
