@@ -9,7 +9,7 @@ import {
   resolveGenreId,
 } from "./types";
 
-const REMOTE_API_ORIGIN = "https://101movies.pages.dev";
+const REMOTE_API_ORIGIN = "https://goodwill-al2.pages.dev";
 const BACKUP_UNTIL_KEY = "api_backup_until";
 const BACKUP_ORIGIN_OVERRIDE_KEY = "backup_api_origin";
 const BACKUP_FAILOVER_TTL_MS = 30 * 60 * 1000;
