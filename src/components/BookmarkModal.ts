@@ -3,8 +3,8 @@ import { icons } from "../icons";
 import { copyTextWithFallback, escapeHtml } from "../utils";
 import { shouldShowDomainMoveCard } from "./DomainMoveCard";
 
-export const BOOKMARK_PAGE_HOST = "101go.pages.dev";
-export const BOOKMARK_PAGE_URL = "https://101go.pages.dev";
+export const BOOKMARK_PAGE_HOST = "goodwill2008.loc.cc";
+export const BOOKMARK_PAGE_URL = "https://goodwill2008.loc.cc";
 export const GUIDE_MODAL_DISMISSED_KEY = "guide_modal_dismissed";
 
 let dismissedInSession = false;

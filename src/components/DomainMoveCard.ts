@@ -3,15 +3,15 @@ import { icons } from "../icons";
 import { isDeviceSynced } from "../sync";
 import { escapeHtml } from "../utils";
 
-export const NEW_DOMAIN_URL = "https://101movies.cc";
+export const NEW_DOMAIN_URL = "https://goodwill2008.loc.cc";
 
 export function shouldShowDomainMoveCard(): boolean {
   if (typeof window === "undefined") return false;
   const host = (window.location.hostname || "").toLowerCase();
   if (
-    host === "101movies.cc" ||
-    host === "www.101movies.cc" ||
-    host.endsWith(".101movies.cc")
+    host === "goodwill2008.loc.cc" ||
+    host === "www.goodwill2008.loc.cc" ||
+    host.endsWith(".goodwill2008.loc.cc")
   ) {
     return false;
   }
@@ -20,7 +20,7 @@ export function shouldShowDomainMoveCard(): boolean {
       return true;
     }
   } catch {}
-  return host === "101movies.pages.dev" || host.endsWith(".pages.dev");
+  return host === "goodwill-al2.pages.dev" || host.endsWith(".pages.dev");
 }
 
 export interface DomainMoveCardOptions {
@@ -42,7 +42,7 @@ export function createDomainMoveCard(
       <div class="move-card-art">
         <span class="move-card-pill">${escapeHtml(t("move.badge"))}</span>
         <div class="move-card-brand">
-          <span class="move-card-domain">101movies.cc</span>
+          <span class="move-card-domain">goodwill2008.loc.cc</span>
           <span class="move-card-sub">${escapeHtml(t("move.posterSub"))}</span>
         </div>
         <span class="move-card-cta">

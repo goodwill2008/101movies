@@ -2,7 +2,7 @@ import { api } from "../api";
 import { isZh, t } from "../i18n";
 import { icons } from "../icons";
 import type { MediaItem } from "../types";
-import { cn, escapeHtml, resolveMediaItemType } from "../utils";
+import { buildTmdbImageUrl, cn, escapeHtml, resolveMediaItemType } from "../utils";
 import { preloadHlsLibrary } from "./HlsPlayer";
 
 export interface MediaCardOptions {
@@ -83,8 +83,8 @@ export function createMediaCard(options: MediaCardOptions): HTMLAnchorElement {
       img.setAttribute("fetchpriority", "high");
     }
     img.sizes = buildPosterSizes(colsPerRow);
-    img.srcset = `https://image.tmdb.org/t/p/w342${item.poster_path} 342w, https://image.tmdb.org/t/p/w500${item.poster_path} 500w`;
-    img.src = `https://image.tmdb.org/t/p/w500${item.poster_path}`;
+    img.srcset = `${buildTmdbImageUrl(item.poster_path, "w342")} 342w, ${buildTmdbImageUrl(item.poster_path, "w500")} 500w`;
+    img.src = buildTmdbImageUrl(item.poster_path, "w500");
     let retriedW342 = false;
     let retryTimer: ReturnType<typeof setTimeout> | null = null;
     const clearRetryTimer = () => {
@@ -111,7 +111,7 @@ export function createMediaCard(options: MediaCardOptions): HTMLAnchorElement {
             retryTimer = null;
             if (signal.aborted || !img.isConnected) return;
             img.removeAttribute("srcset");
-            img.src = `https://image.tmdb.org/t/p/w342${item.poster_path}`;
+            img.src = buildTmdbImageUrl(item.poster_path, "w342");
           }, 400);
           return;
         }
