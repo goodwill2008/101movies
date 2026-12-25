@@ -1,11 +1,10 @@
 const LOCAL_DEV_ORIGIN_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
 const PRIMARY_ORIGINS = new Set([
-  "https://101movies.cc",
-  "https://www.101movies.cc",
-  "https://101movies.pages.dev",
+  "https://goodwill2008.loc.cc",
+  "https://goodwill-al2.pages.dev",
 ]);
 const PRIMARY_PREVIEW_ORIGIN_RE =
-  /^https:\/\/[a-z0-9-]+\.101movies\.pages\.dev$/i;
+  /^https:\/\/[a-z0-9-]+\.goodwill-al2\.pages\.dev$/i;
 
 export function isLocalDevHost(url: URL): boolean {
   const host = url.hostname.toLowerCase();

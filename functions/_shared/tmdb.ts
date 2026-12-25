@@ -210,7 +210,7 @@ export async function fetchTmdb(
     releasedCandidates,
     defaultType,
     apiKey,
-    12,
+    20,
     { used: 0, max: 32 },
     catalogDb,
     32
@@ -300,7 +300,7 @@ export async function fetchTrendingRegion(
     releasedCandidates,
     type,
     apiKey,
-    12,
+    20,
     { used: 0, max: 32 },
     catalogDb,
     32

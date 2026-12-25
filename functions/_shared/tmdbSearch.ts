@@ -7,6 +7,17 @@ import {
   type CatalogDbLike,
 } from "./tvboxService.js";
 
+/** Strip a leading category word users often type before a title, e.g. "韩剧天赋" -> "天赋". TMDB matches titles only, so the prefix would otherwise return nothing. Only strips when a non-empty title remains. */
+const CATEGORY_PREFIX_RE =
+  /^(国产剧|电视剧|微短剧|纪录片|韩剧|美剧|日剧|泰剧|港剧|台剧|英剧|内地剧|大陆剧|欧美剧|日韩剧|海外剧|华语剧|动画片|动作片|喜剧片|爱情片|科幻片|恐怖片|悬疑片|战争片|剧情片|冒险片|家庭片|奇幻片|历史片|音乐片|犯罪片|惊悚片|西部片|灾难片|传记片|电影|短剧|网剧|动漫|动画|综艺|韩综|美综|日综|韩影|美影|日影|港影|国产片)[\s·•:：\-—_]*(.+)$/;
+export function stripLeadingCategory(rawQuery: string): string {
+  const trimmed = rawQuery.trim();
+  const match = trimmed.match(CATEGORY_PREFIX_RE);
+  if (!match) return trimmed;
+  const rest = match[2].trim();
+  return rest ? rest : trimmed;
+}
+
 /** Open-source baseline query parser; extended ranking/alias logic stays in private build overlay. */
 export function extractTrailingYear(rawQuery: string): {
   cleanTitle: string;
@@ -75,8 +86,9 @@ export async function searchTmdbWithVodAvailability(
 ): Promise<any[]> {
   if (!query || !apiKey) return [];
 
-  const { cleanTitle, targetYear } = extractTrailingYear(query);
-  const effectiveQuery = targetYear && cleanTitle ? cleanTitle : query.trim();
+  const normalizedQuery = stripLeadingCategory(query);
+  const { cleanTitle, targetYear } = extractTrailingYear(normalizedQuery);
+  const effectiveQuery = targetYear && cleanTitle ? cleanTitle : normalizedQuery.trim();
 
   const configs = [
     {
@@ -138,8 +150,8 @@ export async function searchTmdbWithVodAvailability(
 
   merged.sort(
     (a, b) =>
-      computeSearchRelevance(b, query, effectiveQuery, targetYear) -
-      computeSearchRelevance(a, query, effectiveQuery, targetYear)
+      computeSearchRelevance(b, normalizedQuery, effectiveQuery, targetYear) -
+      computeSearchRelevance(a, normalizedQuery, effectiveQuery, targetYear)
   );
 
   const released = filterReleasedMedia(merged, 1).slice(0, 18);
@@ -147,7 +159,7 @@ export async function searchTmdbWithVodAvailability(
     released,
     "movie",
     apiKey,
-    12,
+    18,
     { used: 0, max: 30 },
     catalogDb
   );

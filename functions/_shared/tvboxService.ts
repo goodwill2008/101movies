@@ -816,6 +816,7 @@ export async function filterItemsByServerAvailability(
   let pass1BailOut = false;
   const pass1AttemptedIndices = new Set<number>();
 
+  // List/search probing: tight timeout so a slow VOD source doesn't stall the whole list (was 3200ms).
   const probeSiteWithBudget = (siteUrl: string, kw: string, ctx: ProbeContext) =>
     probeVodSiteForMedia(
       siteUrl,
@@ -824,7 +825,7 @@ export async function filterItemsByServerAvailability(
       ctx.releaseYear,
       ctx.type,
       true,
-      3200,
+      1500,
       ctx.isAnimation,
       rawVodListCache,
       budgetTracker,
