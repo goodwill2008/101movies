@@ -58,7 +58,7 @@ function syncRobotsMeta(pathname: string) {
   const allowIndex =
     pathname === "/" &&
     !window.location.search &&
-    window.location.hostname === "101movies.cc";
+    window.location.hostname === "goodwill2008.loc.cc";
   robotsMeta.setAttribute(
     "content",
     allowIndex ? "index, nofollow" : "noindex, nofollow, noarchive"
