@@ -5,14 +5,9 @@ compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "dist"
 
 [vars]
-VITE_BACKUP_API_ORIGIN = "https://101movies-backup.pages.dev"
+VITE_BACKUP_API_ORIGIN = "https://goodwill-al2.pages.dev"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "101movies-sync"
-database_id = "c3be0692-8e08-45b0-8d83-693e2597c5cd"
-
-[[d1_databases]]
-binding = "CATALOG_DB"
-database_name = "101movies-catalog"
-database_id = "035737fb-d33d-47a1-92a3-40d5229dd971"
+# NOTE (2026-12-25, local deploy copy only): the upstream repo's D1 bindings
+# were removed here because the account has no D1 databases at all —
+# the live direct-upload deployment never had them either. Functions that
+# need DB will behave exactly as they do on the live site today.

@@ -114,7 +114,7 @@ This repository contains only the frontend UI, metadata helpers, and player util
 
 ## Contact
 
-For questions, feedback, or general inquiries, reach out at [email@101movies.cc](mailto:email@101movies.cc).
+For questions, feedback, or general inquiries, reach out at [asong@muse.ai](mailto:asong@muse.ai).
 
 ## Support
 
