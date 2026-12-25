@@ -42,6 +42,7 @@ import {
   WatchProgress,
 } from "../types";
 import {
+  buildTmdbImageUrl,
   escapeHtml,
   isInWatchLater,
   safeSessionGet,
@@ -101,10 +102,10 @@ export function getEpisodeLayoutMode(labels: string[]): EpisodeLayoutMode {
   return "compact";
 }
 
-const DEFAULT_SITE_TITLE = "101Movies";
+const DEFAULT_SITE_TITLE = "阿松影视";
 const DEFAULT_SITE_DESC =
-  "101Movies is a minimalist dark-mode movie web app and media player interface built for desktop, mobile, and Smart TV browsers.";
-const DEFAULT_SITE_IMAGE = "https://101movies.cc/og-image.png?v=5";
+  "阿松影视是一个极简暗色模式的影视网站与播放器，支持桌面、手机和智能电视浏览器。";
+const DEFAULT_SITE_IMAGE = "https://goodwill2008.loc.cc/og-image.png?v=5";
 
 function formatPlaybackTime(seconds?: number): string {
   if (!seconds || !Number.isFinite(seconds) || seconds < 1) return "0:00";
@@ -697,8 +698,8 @@ export function mount(
       if (posterPath) {
         let errorStage = 0;
         img.sizes = "110px";
-        img.srcset = `https://image.tmdb.org/t/p/w342${posterPath} 342w, https://image.tmdb.org/t/p/w500${posterPath} 500w`;
-        img.src = `https://image.tmdb.org/t/p/w342${posterPath}`;
+        img.srcset = `${buildTmdbImageUrl(posterPath, "w342")} 342w, ${buildTmdbImageUrl(posterPath, "w500")} 500w`;
+        img.src = buildTmdbImageUrl(posterPath, "w342");
         img.addEventListener(
           "error",
           () => {
@@ -711,7 +712,7 @@ export function mount(
                 if (signal.aborted || !img.isConnected) return;
                 img.removeAttribute("srcset");
                 img.removeAttribute("sizes");
-                img.src = `https://image.tmdb.org/t/p/w342${posterPath}`;
+                img.src = buildTmdbImageUrl(posterPath, "w342");
               }, 400);
               return;
             }
@@ -719,7 +720,7 @@ export function mount(
               errorStage = 2;
               img.removeAttribute("srcset");
               img.removeAttribute("sizes");
-              img.src = `https://image.tmdb.org/t/p/w500${backdropPath}`;
+              img.src = buildTmdbImageUrl(backdropPath, "w500");
               return;
             }
             clearNowPlayingPosterRetry();
@@ -729,7 +730,7 @@ export function mount(
           { signal }
         );
       } else if (backdropPath) {
-        img.src = `https://image.tmdb.org/t/p/w500${backdropPath}`;
+        img.src = buildTmdbImageUrl(backdropPath, "w500");
         img.addEventListener(
           "error",
           () => {
@@ -913,7 +914,7 @@ export function mount(
               primaryPath === details.poster_path
             ) {
               triedBackdrop = true;
-              img.src = `https://image.tmdb.org/t/p/w300${details.backdrop_path}`;
+              img.src = buildTmdbImageUrl(details.backdrop_path, "w300");
               return;
             }
             img.remove();
@@ -921,7 +922,7 @@ export function mount(
           },
           { signal }
         );
-        img.src = `https://image.tmdb.org/t/p/w185${primaryPath}`;
+        img.src = buildTmdbImageUrl(primaryPath, "w185");
         nowPlayingCoverEl.replaceChildren(img);
       } else {
         renderCoverFallback();
@@ -964,9 +965,9 @@ export function mount(
     setHeadMeta(
       'meta[property="og:image:alt"]',
       "content",
-      "101Movies - Minimalist Movie Web App"
+      "阿松影视 - 极简影视网站"
     );
-    setHeadMeta('meta[property="og:url"]', "content", "https://101movies.cc/");
+    setHeadMeta('meta[property="og:url"]', "content", "https://goodwill2008.loc.cc/");
     setHeadMeta('meta[name="twitter:title"]', "content", DEFAULT_SITE_TITLE);
     setHeadMeta('meta[name="twitter:description"]', "content", DEFAULT_SITE_DESC);
     setHeadMeta('meta[name="twitter:image"]', "content", DEFAULT_SITE_IMAGE);
@@ -1000,7 +1001,7 @@ export function mount(
     const cleanOverview = rawOverview.replace(/\s+/g, " ").trim();
     const shareDesc = cleanOverview
       ? `${metaParts.join(" · ")} — ${cleanOverview.slice(0, 220)}`
-      : `Watch ${shareTitle} (${metaParts.join(" · ")}) on 101Movies.`;
+      : `在阿松影视观看 ${shareTitle}（${metaParts.join(" · ")}）。`;
     const ogTitle = releaseYear ? `${shareTitle} (${releaseYear})` : shareTitle;
     const shareImage =
       details.backdrop_path || details.poster_path
@@ -3288,7 +3289,7 @@ export function mount(
     const hasWideBackdrop = Boolean(details.backdrop_path);
     const backdropPath = details.backdrop_path || details.poster_path;
     const backdropUrl = backdropPath
-      ? `https://image.tmdb.org/t/p/original${backdropPath}`
+      ? buildTmdbImageUrl(backdropPath, "original")
       : "";
     const imdbId = details.imdb_id || details.external_ids?.imdb_id || "";
     const metaHtml = buildMetaRowHtml(details);
@@ -3386,7 +3387,7 @@ export function mount(
       let ambientImg: HTMLImageElement | null = null;
       if (!hasWideBackdrop) {
         ambientImg = document.createElement("img");
-        ambientImg.src = `https://image.tmdb.org/t/p/w342${backdropPath}`;
+        ambientImg.src = buildTmdbImageUrl(backdropPath, "w342");
         ambientImg.alt = "";
         ambientImg.setAttribute("aria-hidden", "true");
         ambientImg.referrerPolicy = "no-referrer";
